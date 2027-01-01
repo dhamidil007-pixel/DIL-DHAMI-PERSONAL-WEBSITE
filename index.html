@@ -111,10 +111,43 @@ main>.hero{
 .desktop-nav a.active{color:#fff!important;font-weight:750!important;position:relative}
 .desktop-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:#72e2d7}
 
+.site-header{height:76px;position:sticky;top:0;z-index:1000;width:100%;display:block!important;background:rgba(8,13,27,.96)!important;border-bottom:1px solid #ffffff18!important;backdrop-filter:blur(16px)}
+.site-nav-wrap{width:min(1120px,calc(100% - 42px));height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{flex:0 0 auto;color:#f4f7ff;font-size:16px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.site-brand span{color:#72e2d7}
+.site-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:clamp(13px,1.7vw,24px);font-size:15px!important;font-weight:550!important;color:#cbd5e8!important;white-space:nowrap}
+.site-desktop-nav a,.site-mobile-menu nav a{position:relative;padding:9px 0;transition:color .2s ease}
+.site-desktop-nav a:hover,.site-mobile-menu nav a:hover{color:#72e2d7!important}
+.site-desktop-nav a.active,.site-mobile-menu nav a.active{color:#fff!important;font-weight:750!important}
+.site-desktop-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:#72e2d7}
+.site-tools-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #344361;border-radius:11px;background:#151f35;color:#fff;font-size:13px;font-weight:750;white-space:nowrap}
+.site-tools-btn:hover{border-color:#72e2d7;color:#72e2d7}
+.site-back-wrap{width:min(1120px,calc(100% - 42px));margin:14px auto 0}
+.site-back-link{display:inline-flex;align-items:center;color:#9eabc4;font-size:13px;font-weight:600;padding:6px 0;transition:color .2s ease}
+.site-back-link:hover{color:#72e2d7}
+.site-mobile-menu{display:none}
+@media(max-width:900px){
+ .site-nav-wrap{gap:10px;width:calc(100% - 30px)}
+ .site-desktop-nav{gap:11px!important;font-size:13px!important}
+ .site-brand{font-size:14px}
+ .site-tools-btn{font-size:12px;padding:9px 11px}
+}
+@media(max-width:760px){
+ .site-header{height:70px}
+ .site-desktop-nav{display:none!important}
+ .site-mobile-menu{display:block;position:relative;margin-left:auto}
+ .site-mobile-menu summary{list-style:none;cursor:pointer;border:1px solid #344361;background:#151f35;color:#fff;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700}
+ .site-mobile-menu summary::-webkit-details-marker{display:none}
+ .site-mobile-menu nav{display:grid!important;position:absolute;right:0;top:45px;min-width:205px;padding:10px 14px;background:#101a2d;border:1px solid #344361;border-radius:14px;box-shadow:0 18px 40px #0009;gap:0!important;z-index:1001}
+ .site-mobile-menu nav a{padding:11px 5px;border-bottom:1px solid #ffffff12;font-size:14px}
+ .site-mobile-menu nav a:last-child{border:0}
+ .site-tools-btn{padding:9px 10px;font-size:11px}
+ .site-back-wrap{width:calc(100% - 30px);margin-top:10px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap header-inner" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="/">DIL <span>DHAMI.</span></a><nav class="desktop-nav"><a href="/" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="/tools/">Tools</a><a href="contact.html">Contact</a></nav><details class="mobile-menu" id="mobileNav"><summary>Menu ☰</summary><nav><a href="/" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="tools/">Tools</a><a href="contact.html">Contact</a></nav></details><a class="btn header-tools" href="tools/">Open Tools ↗</a></div></header>
+<header class="site-header"><div class="site-nav-wrap"><a class="site-brand" href="/" aria-label="Dil Dhami homepage">DIL <span>DHAMI.</span></a><nav class="site-desktop-nav" aria-label="Main navigation"><a href="/" class="active" aria-current="page">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html">Projects</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav><details class="site-mobile-menu"><summary>Menu ☰</summary><nav aria-label="Mobile navigation"><a href="/" class="active" aria-current="page">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html">Projects</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav></details><a class="site-tools-btn" href="/tools/">Open Tools ↗</a></div></header>
 <main>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">Personal website · Digital creator</div><h1>Hello, I'm<br><span class="gradient">Dil Dhami.</span></h1><p>I’m building practical digital experiences, exploring AI-powered tools, and bringing ideas to life through continuous learning and hands-on work.</p><div class="actions"><a class="btn primary" href="projects.html">Explore my work ↗</a><a class="btn" href="about.html">More about me</a></div></div>
 </section>
