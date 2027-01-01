@@ -62,6 +62,49 @@ main{width:100%;margin:0;padding:0}
  .header-tools{margin-left:4px}
 }
 
+
+/* Finishing polish: balanced bio and footer anchored to viewport bottom */
+body{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+}
+header{flex:0 0 auto}
+main{
+  flex:1 0 auto;
+  display:flex;
+  flex-direction:column;
+}
+.hero-copy{max-width:800px}
+.hero p{
+  max-width:740px;
+  text-wrap:balance;
+  line-height:1.65;
+}
+.home-footer{
+  flex:0 0 auto;
+  min-height:44px;
+  padding:8px 0!important;
+  display:flex;
+  align-items:center;
+}
+.home-footer .wrap{width:min(var(--max),calc(100% - 42px))}
+main>.hero{
+  flex:1 0 auto;
+  min-height:calc(100svh - 120px)!important;
+}
+@media(max-width:560px){
+  main>.hero{min-height:calc(100svh - 116px)!important}
+  .hero-copy{max-width:100%}
+  .hero p{
+    max-width:100%;
+    text-wrap:pretty;
+    line-height:1.65;
+  }
+  .home-footer .wrap{width:calc(100% - 28px)}
+}
+
 </style>
 </head>
 <body>
