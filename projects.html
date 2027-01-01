@@ -10,7 +10,43 @@ section{padding:66px 0}.section-head{margin-bottom:26px}.kicker{color:var(--cyan
 .project-link{display:inline-block;color:var(--cyan);font-weight:700;margin-top:14px}.contact{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#172747,#111a2d)}footer{border-top:1px solid #ffffff16;padding:25px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:850px){.desktop-nav{display:none}.mobile-menu{display:block;position:relative;margin-left:auto}.mobile-menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:#151f35;color:#fff;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu nav{display:grid;position:absolute;right:0;top:46px;min-width:190px;padding:12px;background:#101a2d;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px #0009;gap:0;z-index:30}.mobile-menu nav a{padding:10px 8px;border-bottom:1px solid #ffffff12}.mobile-menu nav a:last-child{border:0}.header-tools{padding:8px 10px;font-size:11px;white-space:nowrap}.hero{grid-template-columns:1fr;min-height:auto;padding:36px 0 50px;gap:6px}.portrait{width:min(100%,330px);grid-row:1}.hero-copy{text-align:left}.hero-copy p{margin-inline:0}.actions{justify-content:flex-start}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}header{height:72px}.header-inner{gap:8px}.brand{font-size:12px;letter-spacing:.02em}.mobile-menu summary{padding:8px 9px;font-size:12px}.header-tools{padding:8px 9px;font-size:10px}.hero{padding-top:28px;gap:0}.hero h1{font-size:clamp(44px,12vw,62px);margin:13px 0}.eyebrow{font-size:10px;letter-spacing:.13em}.hero p{font-size:16px;line-height:1.7}.portrait{width:78%;aspect-ratio:1/1.05}.hero-copy{padding-bottom:10px}.actions{margin-top:20px}.btn{font-size:12px;padding:11px 13px}.grid{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:5px}.contact{align-items:flex-start;flex-direction:column}footer{font-size:11px;align-items:flex-start;flex-direction:column}}
-</style></head><body><header><div class="wrap header-inner" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="index.html">DIL <span>DHAMI.</span></a><nav class="desktop-nav"><a href="about.html">About</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><details class="mobile-menu"><summary>Menu ☰</summary><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav></details><a class="btn header-tools" href="https://dhamidil007-pixel.github.io/Dil_dhami/">DHAMI AI TOOLS ↗</a></div></header><main class="wrap"><section style="padding:58px 0 66px"><div class="section-head"><div class="kicker">Things I’m creating</div><h2>Projects</h2><p class="muted">Apps and digital products I have built or am developing.</p></div><div class="grid">
+
+/* Unified site-wide navigation */
+.site-header{height:76px;position:sticky;top:0;z-index:1000;width:100%;display:block!important;background:rgba(8,13,27,.96)!important;border-bottom:1px solid #ffffff18!important;backdrop-filter:blur(16px)}
+.site-nav-wrap{width:min(1120px,calc(100% - 42px));height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{flex:0 0 auto;color:#f4f7ff;font-size:16px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.site-brand span{color:#72e2d7}
+.site-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:clamp(13px,1.7vw,24px);font-size:15px!important;font-weight:550!important;color:#cbd5e8!important;white-space:nowrap}
+.site-desktop-nav a,.site-mobile-menu nav a{position:relative;padding:9px 0;transition:color .2s ease}
+.site-desktop-nav a:hover,.site-mobile-menu nav a:hover{color:#72e2d7!important}
+.site-desktop-nav a.active,.site-mobile-menu nav a.active{color:#fff!important;font-weight:750!important}
+.site-desktop-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:#72e2d7}
+.site-tools-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #344361;border-radius:11px;background:#151f35;color:#fff;font-size:13px;font-weight:750;white-space:nowrap}
+.site-tools-btn:hover{border-color:#72e2d7;color:#72e2d7}
+.site-back-wrap{width:min(1120px,calc(100% - 42px));margin:14px auto 0}
+.site-back-link{display:inline-flex;align-items:center;color:#9eabc4;font-size:13px;font-weight:600;padding:6px 0;transition:color .2s ease}
+.site-back-link:hover{color:#72e2d7}
+.site-mobile-menu{display:none}
+@media(max-width:900px){
+ .site-nav-wrap{gap:10px;width:calc(100% - 30px)}
+ .site-desktop-nav{gap:11px!important;font-size:13px!important}
+ .site-brand{font-size:14px}
+ .site-tools-btn{font-size:12px;padding:9px 11px}
+}
+@media(max-width:760px){
+ .site-header{height:70px}
+ .site-desktop-nav{display:none!important}
+ .site-mobile-menu{display:block;position:relative;margin-left:auto}
+ .site-mobile-menu summary{list-style:none;cursor:pointer;border:1px solid #344361;background:#151f35;color:#fff;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700}
+ .site-mobile-menu summary::-webkit-details-marker{display:none}
+ .site-mobile-menu nav{display:grid!important;position:absolute;right:0;top:45px;min-width:205px;padding:10px 14px;background:#101a2d;border:1px solid #344361;border-radius:14px;box-shadow:0 18px 40px #0009;gap:0!important;z-index:1001}
+ .site-mobile-menu nav a{padding:11px 5px;border-bottom:1px solid #ffffff12;font-size:14px}
+ .site-mobile-menu nav a:last-child{border:0}
+ .site-tools-btn{padding:9px 10px;font-size:11px}
+ .site-back-wrap{width:calc(100% - 30px);margin-top:10px}
+}
+
+</style></head><body><header class="site-header"><div class="site-nav-wrap"><a class="site-brand" href="/" aria-label="Dil Dhami homepage">DIL <span>DHAMI.</span></a><nav class="site-desktop-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html" class="active" aria-current="page">Projects</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav><details class="site-mobile-menu"><summary>Menu ☰</summary><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html" class="active" aria-current="page">Projects</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav></details><a class="site-tools-btn" href="/tools/">Open Tools ↗</a></div></header><div class="site-back-wrap"><a class="site-back-link" href="/">← Back to Home</a></div><main class="wrap"><section style="padding:58px 0 66px"><div class="section-head"><div class="kicker">Things I’m creating</div><h2>Projects</h2><p class="muted">Apps and digital products I have built or am developing.</p></div><div class="grid">
 <article class="card"><div class="icon">🕵️</div><h3>Mystery Game</h3><p>Interactive mystery and investigation game project for Android.</p><span class="project-link">Android app project</span></article>
 <article class="card"><div class="icon">📋</div><h3>Police Record System</h3><p>Digital record-management project for police and case information.</p><a class="project-link" href="https://github.com/dhamidil007-pixel/Police-record">View public repository ↗</a></article>
 <article class="card"><div class="icon">📍</div><h3>Smart Attendance</h3><p>Attendance app concept with QR, GPS and selfie-based check-in features.</p><span class="project-link">Android app project</span></article>
