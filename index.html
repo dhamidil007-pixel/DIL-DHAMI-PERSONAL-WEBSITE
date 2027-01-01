@@ -26,7 +26,6 @@ section{padding:66px 0}.section-head{margin-bottom:26px}.kicker{color:var(--cyan
 <div class="portrait"><div class="initials" id="initials">DD</div><img id="profilePhoto" alt="Dil Dhami profile photo"><div class="photo-tools"><label for="photoUpload">＋ Add / change my photo</label><input id="photoUpload" type="file" accept="image/*" hidden></div></div></section>
 </main>
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
 const mobileNav=document.getElementById("mobileNav");
 mobileNav?.querySelectorAll("nav a").forEach(link=>link.addEventListener("click",()=>{mobileNav.open=false;}));
 const upload=document.getElementById("photoUpload"),photo=document.getElementById("profilePhoto"),initials=document.getElementById("initials");
