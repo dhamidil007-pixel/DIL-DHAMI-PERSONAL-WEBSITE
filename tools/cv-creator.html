@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b"><meta name="description" content="Create a professional CV with live preview and save it as PDF."><title>CV Creator | DIL DHAMI</title><style>:root{--bg:#080d1b;--panel:#111a2d;--line:#293956;--text:#f4f7ff;--muted:#a4b0c7;--cyan:#72e2d7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263b704d,transparent 36%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}header{height:74px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:900;letter-spacing:.05em}.brand span,.kicker{color:var(--cyan)}.back{border:1px solid var(--line);background:#18243c;border-radius:11px;padding:9px 13px;font-size:13px;font-weight:700}main{padding:48px 0 76px}.kicker{font-size:11px;letter-spacing:.18em;font-weight:850;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-.055em;margin:10px 0}.hero p{color:var(--muted);font-size:16px;max-width:700px;margin:0 0 28px}.resume-builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:18px;align-items:start}.toolbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.resume-form{max-height:none}.resume-preview-wrap{position:sticky;top:14px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;color:#b7c3db;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#0b1222;color:white;outline:none}.field textarea{min-height:105px;resize:vertical}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 17px;background:#151f36;color:white;cursor:pointer;font-weight:700}.btn.primary{background:linear-gradient(110deg,#5478ed,#6578dc);border:0}.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sub,.small,.photo-help{color:var(--muted);font-size:12px}.output{white-space:pre-wrap;min-height:90px;background:#090f1d;border:1px dashed #354568;border-radius:12px;padding:14px;color:#dce6ff;font-size:13px;margin-top:12px}@media(max-width:900px){.resume-builder{grid-template-columns:1fr}.resume-preview-wrap{position:static}}@media(max-width:480px){.wrap{width:calc(100% - 26px)}.toolbox{padding:16px}.resume-preview{min-height:500px}.resume-top{grid-template-columns:1fr 85px!important;padding:20px!important}.resume-photo{width:80px!important;height:100px!important}.resume-body{padding:16px!important}}.cv-preview{background:#fff;color:#172033;border-radius:12px;padding:26px;min-height:360px;font:14px/1.6 Arial,sans-serif}.cv-preview h2{font-size:25px;line-height:1.2;margin:0 0 4px;color:#101a30}.cv-preview .cv-title{font-size:14px;font-weight:700;color:#52617a;margin-bottom:8px}.cv-preview .cv-contact{font-size:12px;color:#64748b;padding-bottom:14px;border-bottom:2px solid #dce4f0}.cv-preview h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3157a4;margin:18px 0 6px}.cv-preview p{margin:0;white-space:pre-wrap}.cv-preview .cv-skills{display:flex;flex-wrap:wrap;gap:6px}.cv-preview .cv-skill{background:#edf2fb;border-radius:20px;padding:4px 9px;font-size:12px;color:#263d69}.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.resume-builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:18px;align-items:start}.resume-form{max-height:none}.resume-preview-wrap{position:sticky;top:14px}.resume-preview{background:#fff;color:#172033;border-radius:14px;min-height:700px;overflow:hidden;font:13px/1.55 Arial,sans-serif;box-shadow:0 14px 38px #0005}.resume-top{display:grid;grid-template-columns:1fr 116px;gap:18px;align-items:center;padding:30px 32px;background:#142544;color:#fff}.resume-top h2{font-size:27px;line-height:1.15;margin:0 0 6px;color:#fff}.resume-top .r-title{font-size:14px;color:#c8d8f5;font-weight:700}.resume-top .r-contact{font-size:11px;color:#d9e3f5;margin-top:10px;overflow-wrap:anywhere}.resume-photo{width:108px;height:126px;object-fit:cover;border:3px solid #fff;border-radius:9px;background:#e8edf5}.resume-body{padding:22px 32px 30px}.resume-body h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#315da8;margin:17px 0 6px;padding-bottom:4px;border-bottom:1px solid #dbe3ef}.resume-body p{margin:0;white-space:pre-wrap}.resume-entry{margin:0 0 10px}.resume-entry strong{display:block;color:#172033}.resume-entry small{display:block;color:#64748b;margin-bottom:3px}.resume-tags{display:flex;flex-wrap:wrap;gap:6px}.resume-tag{background:#edf2fa;color:#263d69;padding:4px 9px;border-radius:20px;font-size:11px}.resume-preview.classic .resume-top{background:#fff;color:#172033;border-bottom:3px solid #315da8}.resume-preview.classic .resume-top h2{color:#172033}.resume-preview.classic .resume-top .r-title,.resume-preview.classic .resume-top .r-contact{color:#52617a}.resume-preview.minimal .resume-top{background:#f1f4f8;color:#172033;border-left:8px solid #315da8}.resume-preview.minimal .resume-top h2{color:#172033}.resume-preview.minimal .resume-top .r-title,.resume-preview.minimal .resume-top .r-contact{color:#52617a}.photo-help{font-size:11px;color:var(--muted)}@media(max-width:900px){.resume-builder{grid-template-columns:1fr}.resume-preview-wrap{position:static}}@media print{.resume-preview{box-shadow:none}}</style></head><body><header class="wrap"><a class="brand" href="../">DIL <span>DHAMI.</span> / CV CREATOR</a><a class="back" href="index.html">← All Tools</a></header><main class="wrap"><section class="hero"><div class="kicker">Career document tool</div><h1>Professional CV Creator</h1><p>Enter your details, choose a design, preview your CV instantly and print or save it as a PDF. Your information and selected photo stay in this browser.</p></section><section class="section" id="career">
+<div class="resume-builder">
+<div class="toolbox resume-form">
+<h3>1. Personal details</h3><p class="sub">Fill only the sections you need. Your information stays in this browser.</p>
+<div class="field"><label>FULL NAME *</label><input id="cvName" placeholder="Your full name"></div>
+<div class="field"><label>PROFESSIONAL TITLE</label><input id="cvTitle" placeholder="e.g. Inventory Assistant"></div>
+<div class="field"><label>PHONE · EMAIL · LOCATION</label><input id="cvContact" placeholder="+977 98XXXXXXXX · email@example.com · Nepal"></div>
+<div class="field"><label>PROFILE PHOTO</label><input id="cvPhoto" type="file" accept="image/*" onchange="loadCVPhoto(event)"><span class="photo-help">Choose a clear head-and-shoulders photo. It is used locally and is not uploaded.</span></div>
+<div class="field"><label>RESUME DESIGN</label><select id="cvTemplate" onchange="makeCV()"><option value="modern">Modern navy</option><option value="classic">Classic professional</option><option value="minimal">Minimal clean</option></select></div>
+<div class="field"><label>PROFESSIONAL SUMMARY</label><textarea id="cvSummary" placeholder="Write 2–4 lines about your experience, strengths and career goal."></textarea></div>
+<div class="field"><label>WORK EXPERIENCE</label><textarea id="cvWork" placeholder="Job Title | Company | Location | Dates&#10;• Main responsibility or achievement&#10;• Main responsibility or achievement&#10;&#10;Add another role on a new line."></textarea></div>
+<div class="field"><label>EDUCATION</label><textarea id="cvEducation" placeholder="Qualification | School / College | Year&#10;Add another qualification on a new line."></textarea></div>
+<div class="field"><label>KEY SKILLS (comma separated)</label><input id="cvSkills" placeholder="Inventory, Customer Service, MS Office, Teamwork"></div>
+<div class="field"><label>LANGUAGES</label><input id="cvLanguages" placeholder="Nepali, English, Hindi"></div>
+<div class="field"><label>CERTIFICATES / ACHIEVEMENTS</label><textarea id="cvCertificates" placeholder="Certificate or achievement | Issuing organization | Year"></textarea></div>
+<div class="field"><label>LINKS (OPTIONAL)</label><input id="cvLinks" placeholder="LinkedIn, portfolio or website"></div>
+<div class="rowbtn"><button class="btn primary" onclick="makeCV()">Update resume preview</button><button class="btn" onclick="clearCV()">Clear form</button></div>
+</div>
+<div class="toolbox resume-preview-wrap"><h3>2. Live resume preview</h3><p class="sub">Build your resume, then print or save as PDF.</p>
+<div class="resume-preview" id="cvPreview"><div class="resume-top"><div><h2>Your Name</h2><div class="r-title">Professional Title</div><div class="r-contact">Phone · Email · Location</div></div><div style="width:108px;height:126px;background:#e8edf5;border-radius:9px"></div></div><div class="resume-body"><p style="color:#64748b">Your finished resume will appear here.</p></div></div>
+<div class="rowbtn"><button class="btn primary" onclick="printCV()">Print / Save PDF</button><button class="btn" onclick="copyText('cvOut')">Copy resume text</button></div><div class="output" id="cvOut" style="margin-top:12px">Your resume text will appear here.</div>
+<p class="small">Tip: In the print window, choose “Save as PDF” and enable background graphics for the selected design.</p>
+</div></div></section>
+</main><script>function val(id) {
+  return document.getElementById(id).value.trim();
+}
+
+let cvPhotoData = "";
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+}
+
+function loadCVPhoto(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image file.");
+    event.target.value = "";
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose a photo smaller than 5 MB.");
+    event.target.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    cvPhotoData = reader.result;
+    makeCV();
+  };
+  reader.onerror = () => alert("Could not read this photo. Please try another image.");
+  reader.readAsDataURL(file);
+}
+
+function makeCV() {
+  const n = val("cvName");
+  if (!n) {
+    alert("Please enter your full name first.");
+    document.getElementById("cvName").focus();
+    return;
+  }
+  const t = val("cvTitle");
+  const contact = val("cvContact");
+  const summary = val("cvSummary");
+  const work = val("cvWork");
+  const education = val("cvEducation");
+  const skills = val("cvSkills").split(",").map(x => x.trim()).filter(Boolean);
+  const languages = val("cvLanguages").split(",").map(x => x.trim()).filter(Boolean);
+  const certificates = val("cvCertificates");
+  const links = val("cvLinks");
+  const template = val("cvTemplate") || "modern";
+
+  const photo = cvPhotoData
+    ? '<img class="resume-photo" src="' + cvPhotoData + '" alt="Profile photo">'
+    : '<div class="resume-photo" style="display:grid;place-items:center;color:#64748b;font-size:11px">PHOTO</div>';
+
+  const textSection = (heading, content) => content
+    ? '<section><h3>' + heading + '</h3><p>' + escapeHtml(content) + '</p></section>' : "";
+  const listSection = (heading, items) => items.length
+    ? '<section><h3>' + heading + '</h3><div class="resume-tags">' +
+      items.map(x => '<span class="resume-tag">' + escapeHtml(x) + '</span>').join("") +
+      '</div></section>' : "";
+  const entriesSection = (heading, content) => content
+    ? '<section><h3>' + heading + '</h3><div class="resume-entry"><p>' +
+      escapeHtml(content) + '</p></div></section>' : "";
+
+  const html =
+    '<div class="resume-top"><div><h2>' + escapeHtml(n) + '</h2>' +
+    '<div class="r-title">' + escapeHtml(t || "Professional Profile") + '</div>' +
+    '<div class="r-contact">' + escapeHtml(contact) + '</div></div>' + photo + '</div>' +
+    '<div class="resume-body">' +
+    textSection("Profile", summary) +
+    entriesSection("Work Experience", work) +
+    entriesSection("Education", education) +
+    listSection("Key Skills", skills) +
+    listSection("Languages", languages) +
+    entriesSection("Certificates & Achievements", certificates) +
+    textSection("Professional Links", links) +
+    '</div>';
+
+  const preview = document.getElementById("cvPreview");
+  preview.className = "resume-preview " + template;
+  preview.innerHTML = html;
+
+  const plain = [
+    n.toUpperCase(), t, contact,
+    summary ? "\nPROFILE\n" + summary : "",
+    work ? "\nWORK EXPERIENCE\n" + work : "",
+    education ? "\nEDUCATION\n" + education : "",
+    skills.length ? "\nKEY SKILLS\n" + skills.join(" · ") : "",
+    languages.length ? "\nLANGUAGES\n" + languages.join(" · ") : "",
+    certificates ? "\nCERTIFICATES & ACHIEVEMENTS\n" + certificates : "",
+    links ? "\nLINKS\n" + links : ""
+  ].filter(Boolean).join("\n");
+  document.getElementById("cvOut").textContent = plain;
+}
+
+function clearCV() {
+  if (!confirm("Clear all resume details and the selected photo?")) return;
+  ["cvName","cvTitle","cvContact","cvSummary","cvWork","cvEducation","cvSkills","cvLanguages","cvCertificates","cvLinks","cvPhoto"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  cvPhotoData = "";
+  document.getElementById("cvTemplate").value = "modern";
+  document.getElementById("cvPreview").className = "resume-preview";
+  document.getElementById("cvPreview").innerHTML =
+    '<div class="resume-top"><div><h2>Your Name</h2><div class="r-title">Professional Title</div><div class="r-contact">Phone · Email · Location</div></div><div style="width:108px;height:126px;background:#e8edf5;border-radius:9px"></div></div><div class="resume-body"><p style="color:#64748b">Your finished resume will appear here.</p></div>';
+  document.getElementById("cvOut").textContent = "Your resume text will appear here.";
+}
+
+function printCV() {
+  if (!val("cvName")) {
+    alert("Enter your full name and update the resume preview first.");
+    return;
+  }
+  makeCV();
+  const preview = document.getElementById("cvPreview");
+  const win = window.open("", "_blank");
+  if (!win) {
+    alert("Allow pop-ups to print or save your resume.");
+    return;
+  }
+  const printStyles = 'body{font:13px/1.55 Arial,sans-serif;color:#172033;margin:0;padding:24px}' +
+    '.resume-preview{max-width:780px;margin:auto;overflow:hidden}.resume-top{display:grid;grid-template-columns:1fr 116px;gap:18px;align-items:center;padding:30px 32px;background:#142544;color:#fff}' +
+    '.resume-top h2{font-size:27px;line-height:1.15;margin:0 0 6px;color:#fff}.r-title{font-size:14px;color:#c8d8f5;font-weight:700}.r-contact{font-size:11px;color:#d9e3f5;margin-top:10px;overflow-wrap:anywhere}' +
+    '.resume-photo{width:108px;height:126px;object-fit:cover;border:3px solid #fff;border-radius:9px}.resume-body{padding:22px 32px 30px}.resume-body h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#315da8;margin:17px 0 6px;padding-bottom:4px;border-bottom:1px solid #dbe3ef}.resume-body p{margin:0;white-space:pre-wrap}.resume-entry{margin:0 0 10px}.resume-tags{display:flex;flex-wrap:wrap;gap:6px}.resume-tag{display:inline-block;background:#edf2fa;color:#263d69;padding:4px 9px;border-radius:20px;font-size:11px;margin:2px}' +
+    '.resume-preview.classic .resume-top{background:#fff;color:#172033;border-bottom:3px solid #315da8}.resume-preview.classic .resume-top h2{color:#172033}.resume-preview.classic .r-title,.resume-preview.classic .r-contact{color:#52617a}.resume-preview.minimal .resume-top{background:#f1f4f8;color:#172033;border-left:8px solid #315da8}.resume-preview.minimal .resume-top h2{color:#172033}.resume-preview.minimal .r-title,.resume-preview.minimal .r-contact{color:#52617a}' +
+    '@page{size:A4;margin:12mm}@media print{body{padding:0}.resume-preview{box-shadow:none}}';
+  win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Resume - ' +
+    escapeHtml(val("cvName")) + '</title><style>' + printStyles +
+    '</style></head><body><main class="' + preview.className + '">' +
+    preview.innerHTML + '</main><script>window.onload=()=>{window.focus();window.print()}<\/script></body></html>');
+  win.document.close();
+}
+</script></body></html>
