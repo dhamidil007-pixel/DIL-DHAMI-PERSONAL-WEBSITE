@@ -168,15 +168,15 @@ main>.hero{
 @media(max-width:900px){.tolet-room-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tolet-section{padding:46px 0 54px}.tolet-room-grid{grid-template-columns:1fr}.tolet-card{padding:20px}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 
-/* Homepage hero layout: copy on the left, full portrait anchored bottom-right */
+/* Homepage hero: generous full-height portrait on the right, copy on the left */
 .hero {
   position: relative !important;
   display: flex !important;
   align-items: stretch !important;
-  justify-content: stretch !important;
   overflow: hidden !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
+  min-height: max(680px, calc(100svh - 76px)) !important;
 }
 .hero-inner {
   position: relative !important;
@@ -187,7 +187,7 @@ main>.hero{
   margin: 0;
   padding: 0;
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 42%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 0;
 }
@@ -198,9 +198,9 @@ main>.hero{
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 650px !important;
+  max-width: 680px !important;
   margin: 0 !important;
-  padding: 42px 24px 42px clamp(20px, 4vw, 56px) !important;
+  padding: 42px 18px 42px clamp(20px, 4vw, 56px) !important;
   text-shadow: 0 2px 18px rgba(0, 0, 0, .22);
 }
 .hero-portrait {
@@ -209,14 +209,10 @@ main>.hero{
   position: relative;
   align-self: end;
   justify-self: end;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  transform: none;
-  width: 100%;
+  width: min(58vw, 900px);
   max-width: none;
-  height: min(78vh, 720px);
-  min-height: 360px;
+  height: min(94vh, 900px);
+  min-height: 560px;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -229,14 +225,14 @@ main>.hero{
   display: block !important;
   width: auto !important;
   height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
   object-fit: contain !important;
   object-position: right bottom !important;
   margin: 0 0 0 auto !important;
 }
 
-/* Mobile: keep the text first and center the uncropped portrait below it */
+/* Mobile: stack copy first and keep portrait comfortably large below */
 @media (max-width: 900px) {
   .hero {
     min-height: auto !important;
@@ -259,14 +255,10 @@ main>.hero{
   .hero-portrait {
     position: relative;
     align-self: center;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    width: min(100%, 380px);
+    width: min(100%, 520px);
     height: auto;
     min-height: 0;
-    max-width: 380px;
+    max-width: 520px;
     margin: 0 auto;
     display: flex;
     align-items: flex-end;
@@ -290,6 +282,9 @@ main>.hero{
   }
   .hero-copy {
     padding-bottom: 6px !important;
+  }
+  .hero-portrait {
+    width: min(100%, 440px);
   }
 }
 </style>
