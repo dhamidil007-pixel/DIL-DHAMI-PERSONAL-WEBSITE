@@ -30,7 +30,7 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDocs,setDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyDGrWEivjGL0BkqG9ZxF8hyX6lHr6352I",authDomain:"dil-dhami-website.firebaseapp.com",projectId:"dil-dhami-website",storageBucket:"dil-dhami-website.firebasestorage.app",messagingSenderId:"550061281404",appId:"1:550061281404:web:7d3de2755098003e8cf9f9",measurementId:"G-22WP9GCSS5"};
+const firebaseConfig={apiKey: "AIzaSyDGrWEivjGL0BkqG9sZxf8hyX61Hr6352I",authDomain:"dil-dhami-website.firebaseapp.com",projectId:"dil-dhami-website",storageBucket:"dil-dhami-website.firebasestorage.app",messagingSenderId:"550061281404",appId:"1:550061281404:web:7d3de2755098003e8cf9f9",measurementId:"G-22WP9GCSS5"};
 const ADMIN_EMAIL="dhamidil007@gmail.com";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
