@@ -299,6 +299,35 @@ main>.hero{
     width: min(100%, 440px);
   }
 }
+
+
+/* Portrait alignment: extend to the copyright baseline on desktop and mobile */
+.hero{overflow:visible!important}
+.hero-portrait{
+  bottom:-46px!important;
+  right:calc(-1 * (clamp(36px, 6vw, 80px) + 24px))!important;
+}
+.home-footer{position:relative;z-index:0}
+@media(max-width:900px){
+  .hero{overflow:visible!important}
+  .hero-portrait{
+    position:relative!important;
+    bottom:-46px!important;
+    right:-14px!important;
+    left:auto!important;
+    align-self:flex-end!important;
+    margin:0 -14px 0 auto!important;
+    width:min(100%,520px)!important;
+  }
+}
+@media(max-width:560px){
+  .hero-portrait{
+    bottom:-46px!important;
+    right:-12px!important;
+    margin:0 -12px 0 auto!important;
+    width:min(100%,440px)!important;
+  }
+}
 </style>
 </head>
 <body>
