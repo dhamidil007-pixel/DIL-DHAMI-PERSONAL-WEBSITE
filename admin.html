@@ -49,14 +49,14 @@ async function loadRooms(){
  try{
   const snap=await getDocs(collection(db,"rooms")),map=new Map(snap.docs.map(d=>[d.id,d.data()]));
   currentRooms=defaults.map(r=>({...r,...(map.get(r.id)||{})}));
-  $("rooms").innerHTML=currentRooms.map(r=>`<div class="room"><div><strong>${r.roomName}</strong><small>Document: ${r.id}</small></div><div><select id="status-${r.id}"><option value="booked" ${r.status==="booked"?"selected":""}>Booked / भाडामा छ</option><option value="available" ${r.status==="available"?"selected":""}>Available / खाली छ</option><option value="coming_soon" ${r.status==="coming_soon"?"selected":""}>Coming Soon / चाँडै खाली हुँदै</option></select><button style="width:100%;margin-top:8px" data-save="${r.id}">Save</button></div></div>`).join("");
+  $("rooms").innerHTML=currentRooms.map(r=>`<div class="room"><div><strong>${r.roomName}</strong><small>कालिका हाट बजार, दोधारा चाँदनी–९</small><div class="field"><label>मासिक भाडा (रु.)</label><input id="rent-${r.id}" type="number" min="0" value="${Number(r.rent)||0}" placeholder="जस्तै 8000"></div><div class="field"><label>अग्रिम / धरौटी (रु.)</label><input id="advance-${r.id}" type="number" min="0" value="${Number(r.advance)||0}" placeholder="जस्तै 20000"></div><div class="field"><label>उपयुक्त प्रयोजन</label><input id="purpose-${r.id}" value="${r.purpose||"पसल / अफिस"}"></div></div><div><select id="status-${r.id}"><option value="booked" ${r.status==="booked"?"selected":""}>Booked / भाडामा छ</option><option value="available" ${r.status==="available"?"selected":""}>Available / खाली छ</option><option value="coming_soon" ${r.status==="coming_soon"?"selected":""}>Coming Soon / चाँडै खाली हुँदै</option></select><button style="width:100%;margin-top:8px" data-save="${r.id}">Save</button></div></div>`).join("");
   $("rooms").querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>saveRoom(b.dataset.save,b)));
   say("कोठाको विवरण लोड भयो।");
  }catch(e){say("डेटा लोड भएन: "+e.message+"\nFirestore Rules जाँच गर्नुपर्ने हुन सक्छ।")}
 }
 async function saveRoom(id,button){
  const status=$("status-"+id).value;button.disabled=true;
- try{const base=defaults.find(r=>r.id===id);await setDoc(doc(db,"rooms",id),{roomName:base.roomName,status},{merge:true});say(base.roomName+" को स्थिति सुरक्षित भयो।");}
+ try{const base=defaults.find(r=>r.id===id);const rent=Math.max(0,Number($("rent-"+id).value)||0),advance=Math.max(0,Number($("advance-"+id).value)||0),purpose=$("purpose-"+id).value.trim()||"पसल / अफिस";await setDoc(doc(db,"rooms",id),{roomName:base.roomName,status,rent,advance,purpose,location:"कालिका हाट बजार, दोधारा चाँदनी–९, कञ्चनपुर"},{merge:true});say(base.roomName+" को स्थिति, भाडा र अग्रिम रकम सुरक्षित भयो।");}
  catch(e){say("Save भएन: "+e.message+"\nFirestore Rules प्रकाशित भएको छ कि जाँच गर्नुहोस्।")}
  finally{button.disabled=false}
 }
