@@ -145,22 +145,28 @@ main>.hero{
  .site-back-wrap{width:calc(100% - 30px);margin-top:10px}
 }
 
-/* To-Let / shop room rental */
+/* To-Let / shop rooms — status-driven cards */
 .tolet-section{padding:64px 0 72px;background:linear-gradient(180deg,#080d1b,#0b1222)}
-.tolet-card{max-width:850px;margin:0 auto;padding:clamp(22px,4vw,34px);border:1px solid #344361;border-radius:22px;background:linear-gradient(145deg,#17243d,#101827);box-shadow:0 18px 50px #02081755}
-.tolet-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.tolet-status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #8ba7ff55;border-radius:30px;background:#8ba7ff16;color:#c5d3ff;font-size:12px;font-weight:800}
-.tolet-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ba7ff;box-shadow:0 0 0 4px #8ba7ff20}
-.tolet-card h3{margin:0 0 8px;font-size:clamp(22px,3vw,29px);letter-spacing:-.03em}
-.tolet-location{margin:0 0 22px;color:#c5d1e6;font-size:14px}
-.tolet-details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tolet-detail{padding:14px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff07}
-.tolet-detail small{display:block;margin-bottom:4px;color:#91a0bb;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
-.tolet-detail strong{display:block;color:#f4f7ff;font-size:14px;font-weight:650}
-.tolet-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tolet-actions .btn{min-height:44px}
-.tolet-footnote{margin:17px 0 0;color:#9eabc4;font-size:12px}
-@media(max-width:560px){.tolet-section{padding:46px 0 54px}.tolet-details{grid-template-columns:1fr}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
+.tolet-room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tolet-card{min-width:0;padding:23px;border:1px solid #344361;border-radius:20px;background:linear-gradient(145deg,#17243d,#101827);box-shadow:0 18px 50px #02081735;display:flex;flex-direction:column;transition:border-color .2s ease,opacity .2s ease,transform .2s ease}
+.tolet-card h3{margin:15px 0 8px;font-size:21px;letter-spacing:-.03em}
+.tolet-location{margin:0 0 17px;color:#c5d1e6;font-size:13px}
+.tolet-status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 11px;border:1px solid;border-radius:30px;font-size:11px;font-weight:850}
+.tolet-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tolet-card[data-status="booked"]{opacity:.62;filter:saturate(.65)}
+.tolet-card[data-status="booked"] .tolet-status{color:#c0c7d4;background:#aab4c214;border-color:#aab4c244}
+.tolet-card[data-status="coming_soon"] .tolet-status{color:#ffd17b;background:#e6a52a16;border-color:#e6a52a55}
+.tolet-card[data-status="available"]{border-color:#43c99a99;background:linear-gradient(145deg,#12352f,#101f2a);box-shadow:0 16px 44px #0b9d6c20}
+.tolet-card[data-status="available"] .tolet-status{color:#75e7b7;background:#26b77b1c;border-color:#26b77b66}
+.tolet-detail{padding:12px 13px;margin-top:9px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff07}
+.tolet-detail small{display:block;margin-bottom:3px;color:#91a0bb;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.tolet-detail strong{display:block;color:#f4f7ff;font-size:13px;font-weight:650}
+.tolet-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+.tolet-actions .btn{min-height:42px;padding:9px 12px;font-size:12px}
+.tolet-note{margin:13px 0 0;color:#aebbd0;font-size:12px}
+.tolet-note[hidden],.tolet-actions[hidden]{display:none!important}
+@media(max-width:900px){.tolet-room-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tolet-section{padding:46px 0 54px}.tolet-room-grid{grid-template-columns:1fr}.tolet-card{padding:20px}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -173,34 +179,65 @@ main>.hero{
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Property · To-Let</div>
-      <h2 id="tolet-heading">Shop Room for Rent</h2>
-      <p>व्यापारिक प्रयोजनका लागि उपलब्ध हुन लागेको कोठाको जानकारी।</p>
+      <h2 id="tolet-heading">पसल / कोठा भाडामा (To-Let)</h2>
+      <p>दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
     </div>
-    <article class="tolet-card">
-      <div class="tolet-top">
-        <span class="tolet-status" data-status="coming-soon">Coming Soon / चाँडै खाली हुँदै</span>
-      </div>
-      <h3>पसल / कोठा भाडामा (To-Let)</h3>
-      <p class="tolet-location">दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
-      <div class="tolet-details">
-        <div class="tolet-detail"><small>उपलब्धता</small><strong>१ वटा व्यापारिक कोठा (अन्य २ कोठा हाल भाडामा छन्)</strong></div>
-        <div class="tolet-detail"><small>उपयुक्त प्रयोजन</small><strong>पसल, सानो अफिस, वा सेवा केन्द्र</strong></div>
-        <div class="tolet-detail"><small>भाडा</small><strong>सम्पर्क गरी बुझ्नुहोस्</strong></div>
-      </div>
-      <div class="tolet-actions" aria-label="Contact about the rental room">
-        <a class="btn primary" href="tel:+9779715090009">Call गर्नुहोस्</a>
-        <a class="btn" href="https://wa.me/9779715090009?text=Namaste%2C%20dildhami.com.np%20ma%20dekhiyeko%20To-Let%20kotha%20bare%20bujhna%20chaheko." target="_blank" rel="noopener noreferrer">WhatsApp मा सम्पर्क</a>
-        <a class="btn" href="mailto:dhamidil007@gmail.com">Email पठाउनुहोस्</a>
-      </div>
-      <p class="tolet-footnote">हालको सहमति टुङ्गिएपछि मात्र 'Available Now' मा अपडेट गरिनेछ।</p>
-    </article>
+    <div class="tolet-room-grid" id="tolet-rooms" aria-live="polite"></div>
   </div>
 </section>
 </main>
 <footer class="home-footer"><div class="wrap"><span>© 2027 DIL DHAMI. All rights reserved.</span></div></footer>
 <script>
-const mobileNav=document.getElementById("mobileNav");
-mobileNav?.querySelectorAll("nav a").forEach(link=>link.addEventListener("click",()=>{mobileNav.open=false;}));
+// Change only the status word for each room: "booked", "coming_soon", or "available".
+const roomStatusConfig = [
+  { room: "Room 1", status: "booked" },
+  { room: "Room 2", status: "booked" },
+  { room: "Room 3", status: "coming_soon" }
+];
+
+const roomStatusLabels = {
+  booked: "Booked / भाडामा छ",
+  coming_soon: "Coming Soon / चाँडै खाली हुँदै",
+  available: "To-Let / खाली छ"
+};
+const roomContactLinks = `
+  <a class="btn primary" href="tel:+9779715090009">Call गर्नुहोस्</a>
+  <a class="btn" href="https://wa.me/9779715090009?text=Namaste%2C%20dildhami.com.np%20ma%20dekhiyeko%20To-Let%20kotha%20bare%20bujhna%20chaheko." target="_blank" rel="noopener noreferrer">WhatsApp मा सम्पर्क</a>
+  <a class="btn" href="mailto:dhamidil007@gmail.com">Email पठाउनुहोस्</a>
+`;
+
+function renderToLetRooms() {
+  const container = document.getElementById("tolet-rooms");
+  if (!container) return;
+
+  container.innerHTML = roomStatusConfig.map(({ room, status }) => {
+    const safeStatus = Object.hasOwn(roomStatusLabels, status) ? status : "booked";
+    const note = safeStatus === "coming_soon"
+      ? "यो कोठा हाल खाली छैन; हालको सहमति टुङ्गिएपछि मात्र उपलब्ध हुनेछ।"
+      : safeStatus === "booked" ? "यो कोठा हाल भाडामा छ।" : "यो कोठा अहिले भाडाका लागि उपलब्ध छ।";
+    const contacts = safeStatus === "booked" ? "" : roomContactLinks;
+    return `
+      <article class="tolet-card" data-status="${safeStatus}">
+        <span class="tolet-status">${roomStatusLabels[safeStatus]}</span>
+        <h3>${room}</h3>
+        <p class="tolet-location">दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
+        <div class="tolet-detail"><small>उपयुक्त प्रयोजन</small><strong>पसल, सानो अफिस, वा सेवा केन्द्र</strong></div>
+        <div class="tolet-detail"><small>भाडा</small><strong>सम्पर्क गरी बुझ्नुहोस्</strong></div>
+        <div class="tolet-actions" ${safeStatus === "booked" ? "hidden" : ""} aria-label="Contact about ${room}">${contacts}</div>
+        <p class="tolet-note">${note}</p>
+      </article>`;
+  }).join("");
+}
+
+renderToLetRooms();
+
+// Close the mobile navigation after a visitor follows a link.
+document.querySelectorAll(".site-mobile-menu nav a").forEach(link =>
+  link.addEventListener("click", () => {
+    const menu = link.closest(".site-mobile-menu");
+    if (menu) menu.open = false;
+  })
+);
 // Profile photo area is intentionally hidden for now; the real photo will be added later.
 </script>
 </body></html>
