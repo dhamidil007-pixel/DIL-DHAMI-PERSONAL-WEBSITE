@@ -168,7 +168,7 @@ main>.hero{
 @media(max-width:900px){.tolet-room-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tolet-section{padding:46px 0 54px}.tolet-room-grid{grid-template-columns:1fr}.tolet-card{padding:20px}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 
-/* Homepage hero: generous full-height portrait on the right, copy on the left */
+/* Homepage hero: same portrait size, flush to the far right; copy shifted left */
 .hero {
   position: relative !important;
   display: flex !important;
@@ -176,6 +176,8 @@ main>.hero{
   overflow: hidden !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
+  padding-left: clamp(20px, 4vw, 56px) !important;
+  padding-right: clamp(20px, 4vw, 56px) !important;
   min-height: max(680px, calc(100svh - 76px)) !important;
 }
 .hero-inner {
@@ -200,13 +202,17 @@ main>.hero{
   width: 100%;
   max-width: 680px !important;
   margin: 0 !important;
-  padding: 42px 18px 42px clamp(20px, 4vw, 56px) !important;
+  padding: 42px 18px 42px 0 !important;
+  text-align: left !important;
   text-shadow: 0 2px 18px rgba(0, 0, 0, .22);
 }
 .hero-portrait {
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
+  position: absolute !important;
+  right: calc(-1 * clamp(20px, 4vw, 56px)) !important;
+  bottom: 0 !important;
+  left: auto !important;
+  grid-column: auto;
+  grid-row: auto;
   align-self: end;
   justify-self: end;
   width: min(58vw, 900px);
@@ -232,11 +238,13 @@ main>.hero{
   margin: 0 0 0 auto !important;
 }
 
-/* Mobile: stack copy first and keep portrait comfortably large below */
+/* Mobile: keep the established large stacked portrait and left-aligned copy */
 @media (max-width: 900px) {
   .hero {
     min-height: auto !important;
     overflow: hidden !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
   .hero-inner {
     display: flex !important;
@@ -251,9 +259,13 @@ main>.hero{
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 0 8px !important;
+    text-align: left !important;
   }
   .hero-portrait {
-    position: relative;
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
     align-self: center;
     width: min(100%, 520px);
     height: auto;
