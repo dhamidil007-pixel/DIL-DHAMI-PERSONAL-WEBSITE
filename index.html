@@ -168,112 +168,117 @@ main>.hero{
 @media(max-width:900px){.tolet-room-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tolet-section{padding:46px 0 54px}.tolet-room-grid{grid-template-columns:1fr}.tolet-card{padding:20px}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 
-/* Hero portrait — large, bottom-right, full uncropped source */
-.hero{
-  position:relative!important;
-  overflow:visible!important;
-  display:flex!important;
-  align-items:stretch!important;
-  justify-content:center!important;
-  padding-top:0!important;
-  padding-bottom:0!important;
+/* Hero portrait — right edge, full uncropped source */
+.hero {
+  position: relative !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
-.hero-inner{
-  position:relative!important;
-  display:block!important;
-  width:100%;
-  max-width:1440px;
-  min-height:inherit;
-  margin:0 auto;
-  padding:0 clamp(24px,4vw,64px);
-  overflow:visible!important;
-  z-index:1;
+.hero-inner {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  max-width: none;
+  min-height: inherit;
+  margin: 0;
+  padding: 0;
+  overflow: visible !important;
+  z-index: 1;
 }
-.hero-copy{
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:620px!important;
-  margin:0!important;
-  padding:48px 0!important;
-  padding-right:0!important;
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 48%;
+  max-width: 520px !important;
+  margin-left: 0 !important;
+  padding: 48px 0 48px clamp(20px, 4vw, 56px) !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .22);
 }
-.hero-portrait{
-  position:absolute;
-  right:0;
-  bottom:0;
-  width:auto;
-  max-width:48vw;
-  height:88%;
-  display:flex;
-  align-items:flex-end;
-  justify-content:flex-end;
-  margin:0;
-  overflow:visible;
-  pointer-events:none;
-  z-index:1;
+.hero-portrait {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  transform: none;
+  width: auto;
+  max-width: 44vw;
+  height: 88%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
 }
-.hero-portrait img{
-  display:block;
-  height:100%;
-  width:auto;
-  max-width:none;
-  max-height:none;
-  object-fit:contain;
-  object-position:right bottom;
-  margin:0;
-  mask-image:none;
-  -webkit-mask-image:none;
-  clip-path:none;
+.hero-portrait img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: right bottom;
+  margin: 0;
 }
-/* Responsive: portrait follows the copy and buttons without edge cropping */
-@media(max-width:900px){
-  .hero{
-    min-height:auto!important;
-    overflow:visible!important;
+
+/* Mobile: text and buttons first, portrait stacked underneath */
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto !important;
+    overflow: visible !important;
   }
-  .hero-inner{
-    display:flex!important;
-    flex-direction:column;
-    align-items:stretch;
-    min-height:0;
-    padding:36px 24px 0;
-    gap:18px;
+  .hero-inner {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 36px 24px 0;
+    gap: 18px;
   }
-  .hero-copy{
-    width:100%;
-    max-width:100%!important;
-    padding:0 0 12px!important;
+  .hero-copy {
+    width: 100%;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 0 0 12px !important;
   }
-  .hero-portrait{
-    position:static;
-    right:auto;
-    bottom:auto;
-    width:100%;
-    height:auto;
-    max-width:340px;
-    margin:0 auto;
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    overflow:visible;
+  .hero-portrait {
+    position: static;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    max-width: 340px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
   }
-  .hero-portrait img{
-    width:auto;
-    height:auto;
-    max-width:100%;
-    max-height:none;
-    object-fit:contain;
-    object-position:center bottom;
-    margin:0 auto;
-    mask-image:none;
-    -webkit-mask-image:none;
-    clip-path:none;
+  .hero-portrait img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    object-fit: contain;
+    object-position: center bottom;
+    margin: 0 auto;
   }
 }
-@media(max-width:560px){
-  .hero-inner{padding:28px 18px 0;gap:14px}
-  .hero-copy{padding-bottom:8px!important}
+@media (max-width: 560px) {
+  .hero-inner {
+    padding: 28px 18px 0;
+    gap: 14px;
+  }
+  .hero-copy {
+    padding-bottom: 8px !important;
+  }
 }
 </style>
 </head>
