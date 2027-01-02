@@ -144,12 +144,57 @@ main>.hero{
  .site-tools-btn{padding:9px 10px;font-size:11px}
  .site-back-wrap{width:calc(100% - 30px);margin-top:10px}
 }
+
+/* To-Let / shop room rental */
+.tolet-section{padding:64px 0 72px;background:linear-gradient(180deg,#080d1b,#0b1222)}
+.tolet-card{max-width:850px;margin:0 auto;padding:clamp(22px,4vw,34px);border:1px solid #344361;border-radius:22px;background:linear-gradient(145deg,#17243d,#101827);box-shadow:0 18px 50px #02081755}
+.tolet-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.tolet-status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #8ba7ff55;border-radius:30px;background:#8ba7ff16;color:#c5d3ff;font-size:12px;font-weight:800}
+.tolet-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ba7ff;box-shadow:0 0 0 4px #8ba7ff20}
+.tolet-card h3{margin:0 0 8px;font-size:clamp(22px,3vw,29px);letter-spacing:-.03em}
+.tolet-location{margin:0 0 22px;color:#c5d1e6;font-size:14px}
+.tolet-details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tolet-detail{padding:14px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff07}
+.tolet-detail small{display:block;margin-bottom:4px;color:#91a0bb;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.tolet-detail strong{display:block;color:#f4f7ff;font-size:14px;font-weight:650}
+.tolet-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tolet-actions .btn{min-height:44px}
+.tolet-footnote{margin:17px 0 0;color:#9eabc4;font-size:12px}
+@media(max-width:560px){.tolet-section{padding:46px 0 54px}.tolet-details{grid-template-columns:1fr}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="site-nav-wrap"><a class="site-brand" href="/" aria-label="Dil Dhami homepage">DIL <span>DHAMI.</span></a><nav class="site-desktop-nav" aria-label="Main navigation"><a href="/" class="active" aria-current="page">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html">Projects</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav><details class="site-mobile-menu"><summary>Menu ☰</summary><nav aria-label="Mobile navigation"><a href="/" class="active" aria-current="page">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html">Projects</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav></details><a class="site-tools-btn" href="/tools/">Open Tools ↗</a></div></header>
+<header class="site-header"><div class="site-nav-wrap"><a class="site-brand" href="/" aria-label="Dil Dhami homepage">DIL <span>DHAMI.</span></a><nav class="site-desktop-nav" aria-label="Main navigation"><a href="/" class="active" aria-current="page">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html">Projects</a><a href="/tools/">Tools</a><a href="/#to-let">To-Let</a><a href="/contact.html">Contact</a></nav><details class="site-mobile-menu"><summary>Menu ☰</summary><nav aria-label="Mobile navigation"><a href="/" class="active" aria-current="page">Home</a><a href="/about.html">About</a><a href="/experience.html">Experience</a><a href="/skills.html">Skills</a><a href="/projects.html">Projects</a><a href="/tools/">Tools</a><a href="/#to-let">To-Let</a><a href="/contact.html">Contact</a></nav></details><a class="site-tools-btn" href="/tools/">Open Tools ↗</a></div></header>
 <main>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">Personal website · Digital creator</div><h1>Hello, I'm<br><span class="gradient">Dil Dhami.</span></h1><p>I’m building practical digital experiences, exploring AI-powered tools, and bringing ideas to life through continuous learning and hands-on work.</p><div class="actions"><a class="btn primary" href="projects.html">Explore my work ↗</a><a class="btn" href="about.html">More about me</a></div></div>
+</section>
+
+<section class="tolet-section" id="to-let" aria-labelledby="tolet-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Property · To-Let</div>
+      <h2 id="tolet-heading">Shop Room for Rent</h2>
+      <p>व्यापारिक प्रयोजनका लागि उपलब्ध हुन लागेको कोठाको जानकारी।</p>
+    </div>
+    <article class="tolet-card">
+      <div class="tolet-top">
+        <span class="tolet-status" data-status="coming-soon">Coming Soon / चाँडै खाली हुँदै</span>
+      </div>
+      <h3>पसल / कोठा भाडामा (To-Let)</h3>
+      <p class="tolet-location">दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
+      <div class="tolet-details">
+        <div class="tolet-detail"><small>उपलब्धता</small><strong>१ वटा व्यापारिक कोठा (अन्य २ कोठा हाल भाडामा छन्)</strong></div>
+        <div class="tolet-detail"><small>उपयुक्त प्रयोजन</small><strong>पसल, सानो अफिस, वा सेवा केन्द्र</strong></div>
+        <div class="tolet-detail"><small>भाडा</small><strong>सम्पर्क गरी बुझ्नुहोस्</strong></div>
+      </div>
+      <div class="tolet-actions" aria-label="Contact about the rental room">
+        <a class="btn primary" href="tel:+9779715090009">Call गर्नुहोस्</a>
+        <a class="btn" href="https://wa.me/9779715090009?text=Namaste%2C%20dildhami.com.np%20ma%20dekhiyeko%20To-Let%20kotha%20bare%20bujhna%20chaheko." target="_blank" rel="noopener noreferrer">WhatsApp मा सम्पर्क</a>
+        <a class="btn" href="mailto:dhamidil007@gmail.com">Email पठाउनुहोस्</a>
+      </div>
+      <p class="tolet-footnote">हालको सहमति टुङ्गिएपछि मात्र 'Available Now' मा अपडेट गरिनेछ।</p>
+    </article>
+  </div>
 </section>
 </main>
 <footer class="home-footer"><div class="wrap"><span>© 2027 DIL DHAMI. All rights reserved.</span></div></footer>
