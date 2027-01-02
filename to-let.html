@@ -184,14 +184,21 @@ main>.hero{
 </section>
 </main>
 <footer class="home-footer"><div class="wrap"><span>© 2027 DIL DHAMI. All rights reserved.</span></div></footer>
-<script>
-// Change only the status word for each room: "booked", "coming_soon", or "available".
-const roomStatusConfig = [
-  { room: "Room 1", status: "booked" },
-  { room: "Room 2", status: "booked" },
-  { room: "Room 3", status: "coming_soon" }
-];
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyDGrWEivjGL0BkqG9ZxF8hyX6lHr6352I",
+  authDomain: "dil-dhami-website.firebaseapp.com",
+  projectId: "dil-dhami-website",
+  storageBucket: "dil-dhami-website.firebasestorage.app",
+  messagingSenderId: "550061281404",
+  appId: "1:550061281404:web:7d3de2755098003e8cf9f9",
+  measurementId: "G-22WP9GCSS5"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 const roomStatusLabels = {
   booked: "Booked / भाडामा छ",
   coming_soon: "Coming Soon / चाँडै खाली हुँदै",
@@ -202,13 +209,11 @@ const roomContactLinks = `
   <a class="btn" href="https://wa.me/9779715090009?text=Namaste%2C%20dildhami.com.np%20ma%20dekhiyeko%20To-Let%20kotha%20bare%20bujhna%20chaheko." target="_blank" rel="noopener noreferrer">WhatsApp मा सम्पर्क</a>
   <a class="btn" href="mailto:dhamidil007@gmail.com">Email पठाउनुहोस्</a>
 `;
-
-function renderToLetRooms() {
+function renderRooms(rooms) {
   const container = document.getElementById("tolet-rooms");
   if (!container) return;
-
-  container.innerHTML = roomStatusConfig.map(({ room, status }) => {
-    const safeStatus = Object.hasOwn(roomStatusLabels, status) ? status : "booked";
+  container.innerHTML = rooms.map(({room,status}) => {
+    const safeStatus = Object.hasOwn(roomStatusLabels,status) ? status : "booked";
     const note = safeStatus === "coming_soon"
       ? "यो कोठा हाल खाली छैन; हालको सहमति टुङ्गिएपछि मात्र उपलब्ध हुनेछ।"
       : safeStatus === "booked" ? "यो कोठा हाल भाडामा छ।" : "यो कोठा अहिले भाडाका लागि उपलब्ध छ।";
@@ -225,16 +230,33 @@ function renderToLetRooms() {
       </article>`;
   }).join("");
 }
-
-renderToLetRooms();
-
-// Close the mobile navigation after a visitor follows a link.
+try {
+  const snap = await getDocs(collection(db,"rooms"));
+  const saved = new Map(snap.docs.map(d => [d.id,d.data()]));
+  const defaults = [
+    {id:"room1",room:"Room 1",status:"booked"},
+    {id:"room2",room:"Room 2",status:"booked"},
+    {id:"room3",room:"Room 3",status:"coming_soon"}
+  ];
+  const rooms = defaults.map(item => {
+    const data = saved.get(item.id) || {};
+    return {room: typeof data.roomName === "string" ? data.roomName : item.room,
+      status: typeof data.status === "string" ? data.status : item.status};
+  });
+  renderRooms(rooms);
+} catch(error) {
+  console.error("Firestore read failed:",error);
+  renderRooms([
+    {room:"Room 1",status:"booked"},
+    {room:"Room 2",status:"booked"},
+    {room:"Room 3",status:"coming_soon"}
+  ]);
+}
 document.querySelectorAll(".site-mobile-menu nav a").forEach(link =>
   link.addEventListener("click", () => {
     const menu = link.closest(".site-mobile-menu");
     if (menu) menu.open = false;
   })
 );
-// Profile photo area is intentionally hidden for now; the real photo will be added later.
 </script>
 </body></html>
