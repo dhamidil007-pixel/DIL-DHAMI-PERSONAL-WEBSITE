@@ -177,7 +177,7 @@ main>.hero{
     <div class="section-head">
       <div class="kicker">Property · To-Let</div>
       <h2 id="tolet-heading">पसल / कोठा भाडामा (To-Let)</h2>
-      <p>दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
+      <p>दोधारा चाँदनी–९, कञ्चनपुर — कालिका हाट बजारमै</p>
     </div>
     <div class="tolet-room-grid" id="tolet-rooms" aria-live="polite"></div>
   </div>
@@ -209,10 +209,10 @@ const roomContactLinks = `
   <a class="btn" href="https://wa.me/9779715090009?text=Namaste%2C%20dildhami.com.np%20ma%20dekhiyeko%20To-Let%20kotha%20bare%20bujhna%20chaheko." target="_blank" rel="noopener noreferrer">WhatsApp मा सम्पर्क</a>
   <a class="btn" href="mailto:dhamidil007@gmail.com">Email पठाउनुहोस्</a>
 `;
-function renderRooms(rooms) {
+function money(value) { return Number(value)>0 ? "रु. "+Number(value).toLocaleString("en-IN") : "सम्पर्क गरी बुझ्नुहोस्"; }\nfunction renderRooms(rooms) {
   const container = document.getElementById("tolet-rooms");
   if (!container) return;
-  container.innerHTML = rooms.map(({room,status}) => {
+  container.innerHTML = rooms.map(({room,status,rent,advance,purpose,location}) => {
     const safeStatus = Object.hasOwn(roomStatusLabels,status) ? status : "booked";
     const note = safeStatus === "coming_soon"
       ? "यो कोठा हाल खाली छैन; हालको सहमति टुङ्गिएपछि मात्र उपलब्ध हुनेछ।"
