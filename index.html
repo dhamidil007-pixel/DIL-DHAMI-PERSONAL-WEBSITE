@@ -168,7 +168,7 @@ main>.hero{
 @media(max-width:900px){.tolet-room-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tolet-section{padding:46px 0 54px}.tolet-room-grid{grid-template-columns:1fr}.tolet-card{padding:20px}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 
-/* Hero portrait layout — enlarged right-side portrait, existing hero copy/background preserved */
+/* Hero portrait layout — full uncropped portrait, right aligned */
 .hero{
   display:flex!important;
   align-items:stretch!important;
@@ -183,9 +183,9 @@ main>.hero{
   margin:0 auto;
   padding:0 clamp(24px,4vw,64px);
   display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   align-items:stretch;
-  gap:clamp(20px,3vw,48px);
+  gap:clamp(24px,4vw,64px);
   position:relative;
   z-index:1;
 }
@@ -200,69 +200,73 @@ main>.hero{
 }
 .hero-portrait{
   min-width:0;
-  min-height:0;
   height:100%;
   display:flex;
   align-items:flex-end;
   justify-content:flex-end;
+  margin-left:auto;
+  text-align:right;
   position:relative;
-  overflow:hidden;
-}
-.hero-portrait:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(to left,transparent 72%,rgba(24,39,67,.22) 100%),linear-gradient(to top,rgba(24,39,67,.26),transparent 22%);
+  overflow:visible;
 }
 .hero-portrait img{
   display:block;
-  width:100%;
-  height:82%;
-  min-height:65%;
-  max-height:820px;
-  object-fit:cover;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:82svh;
+  object-fit:contain;
   object-position:right bottom;
+  margin-left:auto;
   align-self:flex-end;
   pointer-events:none;
   filter:drop-shadow(0 12px 28px rgba(0,0,0,.28));
-  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 13%,#000 100%),linear-gradient(to left,transparent 0%,#000 16%,#000 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to top,transparent 0%,#000 13%,#000 100%),linear-gradient(to left,transparent 0%,#000 16%,#000 100%);
-  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(to top,transparent 0%,black 12%);
+  mask-image:linear-gradient(to top,transparent 0%,black 12%);
 }
+/* Keep the source image untouched. The small star at its lower-right edge
+   is part of the uploaded PNG and should be cropped from that asset if removal is desired. */
 @media(max-width:900px){
   .hero{min-height:auto!important}
   .hero-inner{
     grid-template-columns:1fr;
     min-height:0;
-    padding:38px 24px 0;
-    gap:12px;
+    padding:36px 24px 0;
+    gap:18px;
   }
   .hero-copy{
     max-width:760px!important;
-    padding:0 0 20px!important;
+    padding:0 0 12px!important;
   }
   .hero-portrait{
+    width:100%;
     height:auto;
     min-height:0;
-    justify-content:center;
+    justify-content:flex-end;
+    margin-left:0;
+    text-align:right;
+    overflow:visible;
   }
   .hero-portrait img{
-    width:min(88vw,560px);
+    width:auto;
+    max-width:100%;
     height:auto;
-    min-height:0;
-    max-height:58svh;
+    max-height:none;
     object-fit:contain;
-    object-position:center bottom;
+    object-position:right bottom;
+    margin-left:auto;
   }
 }
 @media(max-width:560px){
-  .hero-inner{padding:28px 18px 0;gap:8px}
-  .hero-copy{padding-bottom:14px!important}
+  .hero-inner{padding:28px 18px 0;gap:14px}
+  .hero-copy{padding-bottom:8px!important}
+  .hero-portrait{justify-content:center;text-align:center}
   .hero-portrait img{
-    width:min(92vw,480px);
-    max-height:54svh;
+    width:auto;
+    max-width:100%;
+    height:auto;
+    max-height:none;
+    margin:0 auto;
   }
 }
 </style>
