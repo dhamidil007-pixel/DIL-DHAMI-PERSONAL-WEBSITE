@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b"><title>To-Let Admin | Dil Dhami</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111a2d;--line:#25334e;--text:#f4f7ff;--muted:#a4b0c7;--cyan:#72e2d7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#172747,var(--bg) 60%);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:22px}.panel{width:min(100%,680px);background:#111a2df2;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 80px #0006}h1{margin:0 0 6px;font-size:clamp(25px,5vw,34px)}p{color:var(--muted)}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.field{display:grid;gap:7px;margin:16px 0}label{font-size:13px;color:#dce5fa}input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0b1324;color:white;font:inherit}button,.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,#5478ed,#6578dc);color:white;font-weight:800;font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.room{padding:17px;margin-top:14px;border:1px solid var(--line);border-radius:15px;background:#0c1527;display:grid;grid-template-columns:1fr minmax(150px,210px);gap:12px;align-items:center}.room strong{display:block}.room small{color:var(--muted)}.hidden{display:none!important}.msg{padding:11px 13px;border-radius:10px;background:#ffffff0c;color:#dce5fa;white-space:pre-wrap}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.secondary{background:#202d46;border:1px solid var(--line)}@media(max-width:520px){.room{grid-template-columns:1fr}.room select{width:100%}}
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="eyebrow">DIL DHAMI WEBSITE · PRIVATE AREA</div>
+  <h1>To-Let Admin Panel</h1>
+  <p>कोठाको अवस्था यहाँबाट परिवर्तन गर्नुहोस्। परिवर्तन वेबसाइटमा देखिनेछ।</p>
+  <section id="loginBox">
+    <div class="field"><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" value="dhamidil007@gmail.com"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Firebase Authentication password"></div>
+    <button id="loginBtn">Login</button>
+  </section>
+  <section id="adminBox" class="hidden">
+    <div class="top"><p id="signedIn"></p><button id="logoutBtn" class="secondary">Logout</button></div>
+    <div id="rooms"></div>
+    <p class="msg">Status छानेपछि Save थिच्नुहोस्। Booked हुँदा सम्पर्क बटन लुक्छ; Available वा Coming Soon हुँदा देखिन्छ।</p>
+  </section>
+  <p id="message" class="msg" role="status">Firebase मा जडान हुँदैछ…</p>
+  <p><a href="/to-let.html" style="color:var(--cyan)">← सार्वजनिक To-Let पेज हेर्नुहोस्</a></p>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,collection,doc,getDocs,setDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDGrWEivjGL0BkqG9ZxF8hyX6lHr6352I",authDomain:"dil-dhami-website.firebaseapp.com",projectId:"dil-dhami-website",storageBucket:"dil-dhami-website.firebasestorage.app",messagingSenderId:"550061281404",appId:"1:550061281404:web:7d3de2755098003e8cf9f9",measurementId:"G-22WP9GCSS5"};
+const ADMIN_EMAIL="dhamidil007@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const defaults=[{id:"room1",roomName:"Room 1",status:"booked"},{id:"room2",roomName:"Room 2",status:"booked"},{id:"room3",roomName:"Room 3",status:"coming_soon"}];
+let currentRooms=defaults;
+function say(t){$("message").textContent=t}
+function showAdmin(user){
+ const allowed=user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL;
+ $("loginBox").classList.toggle("hidden",!!allowed);
+ $("adminBox").classList.toggle("hidden",!allowed);
+ if(!allowed){say("यो इमेललाई Admin अनुमति छैन।");return}
+ $("signedIn").textContent="Logged in: "+user.email;
+ loadRooms();
+}
+async function loadRooms(){
+ try{
+  const snap=await getDocs(collection(db,"rooms")),map=new Map(snap.docs.map(d=>[d.id,d.data()]));
+  currentRooms=defaults.map(r=>({...r,...(map.get(r.id)||{})}));
+  $("rooms").innerHTML=currentRooms.map(r=>`<div class="room"><div><strong>${r.roomName}</strong><small>Document: ${r.id}</small></div><div><select id="status-${r.id}"><option value="booked" ${r.status==="booked"?"selected":""}>Booked / भाडामा छ</option><option value="available" ${r.status==="available"?"selected":""}>Available / खाली छ</option><option value="coming_soon" ${r.status==="coming_soon"?"selected":""}>Coming Soon / चाँडै खाली हुँदै</option></select><button style="width:100%;margin-top:8px" data-save="${r.id}">Save</button></div></div>`).join("");
+  $("rooms").querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>saveRoom(b.dataset.save,b)));
+  say("कोठाको विवरण लोड भयो।");
+ }catch(e){say("डेटा लोड भएन: "+e.message+"\nFirestore Rules जाँच गर्नुपर्ने हुन सक्छ।")}
+}
+async function saveRoom(id,button){
+ const status=$("status-"+id).value;button.disabled=true;
+ try{const base=defaults.find(r=>r.id===id);await setDoc(doc(db,"rooms",id),{roomName:base.roomName,status},{merge:true});say(base.roomName+" को स्थिति सुरक्षित भयो।");}
+ catch(e){say("Save भएन: "+e.message+"\nFirestore Rules प्रकाशित भएको छ कि जाँच गर्नुहोस्।")}
+ finally{button.disabled=false}
+}
+$("loginBtn").addEventListener("click",async()=>{const email=$("email").value.trim(),password=$("password").value;if(email.toLowerCase()!==ADMIN_EMAIL){say("यो Admin Email प्रयोग गर्नुहोस्: "+ADMIN_EMAIL);return}try{await signInWithEmailAndPassword(auth,email,password)}catch(e){say("Login भएन: "+e.message)}});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,user=>{if(user)showAdmin(user);else{$("loginBox").classList.remove("hidden");$("adminBox").classList.add("hidden");say("Admin email र password बाट Login गर्नुहोस्।")}});
+</script>
+</body></html>
