@@ -168,8 +168,10 @@ main>.hero{
 @media(max-width:900px){.tolet-room-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tolet-section{padding:46px 0 54px}.tolet-room-grid{grid-template-columns:1fr}.tolet-card{padding:20px}.tolet-actions{display:grid;grid-template-columns:1fr}.tolet-actions .btn{width:100%}}
 
-/* Hero portrait layout — full uncropped portrait, right aligned */
+/* Hero portrait — large, bottom-right, full uncropped source */
 .hero{
+  position:relative!important;
+  overflow:visible!important;
   display:flex!important;
   align-items:stretch!important;
   justify-content:center!important;
@@ -177,97 +179,101 @@ main>.hero{
   padding-bottom:0!important;
 }
 .hero-inner{
+  position:relative!important;
+  display:block!important;
   width:100%;
   max-width:1440px;
   min-height:inherit;
   margin:0 auto;
   padding:0 clamp(24px,4vw,64px);
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  align-items:stretch;
-  gap:clamp(24px,4vw,64px);
-  position:relative;
+  overflow:visible!important;
   z-index:1;
 }
 .hero-copy{
-  align-self:center;
-  width:100%;
-  max-width:760px!important;
-  margin:0!important;
-  padding:48px 0!important;
   position:relative;
   z-index:2;
+  width:100%;
+  max-width:620px!important;
+  margin:0!important;
+  padding:48px 0!important;
+  padding-right:0!important;
 }
 .hero-portrait{
-  min-width:0;
-  height:100%;
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:auto;
+  max-width:48vw;
+  height:88%;
   display:flex;
   align-items:flex-end;
   justify-content:flex-end;
-  margin-left:auto;
-  text-align:right;
-  position:relative;
+  margin:0;
   overflow:visible;
+  pointer-events:none;
+  z-index:1;
 }
 .hero-portrait img{
   display:block;
+  height:100%;
   width:auto;
-  max-width:100%;
-  height:auto;
-  max-height:82svh;
+  max-width:none;
+  max-height:none;
   object-fit:contain;
   object-position:right bottom;
-  margin-left:auto;
-  align-self:flex-end;
-  pointer-events:none;
-  filter:drop-shadow(0 12px 28px rgba(0,0,0,.28));
-  -webkit-mask-image:linear-gradient(to top,transparent 0%,black 12%);
-  mask-image:linear-gradient(to top,transparent 0%,black 12%);
+  margin:0;
+  mask-image:none;
+  -webkit-mask-image:none;
+  clip-path:none;
 }
-/* Keep the source image untouched. The small star at its lower-right edge
-   is part of the uploaded PNG and should be cropped from that asset if removal is desired. */
+/* Responsive: portrait follows the copy and buttons without edge cropping */
 @media(max-width:900px){
-  .hero{min-height:auto!important}
+  .hero{
+    min-height:auto!important;
+    overflow:visible!important;
+  }
   .hero-inner{
-    grid-template-columns:1fr;
+    display:flex!important;
+    flex-direction:column;
+    align-items:stretch;
     min-height:0;
     padding:36px 24px 0;
     gap:18px;
   }
   .hero-copy{
-    max-width:760px!important;
+    width:100%;
+    max-width:100%!important;
     padding:0 0 12px!important;
   }
   .hero-portrait{
+    position:static;
+    right:auto;
+    bottom:auto;
     width:100%;
     height:auto;
-    min-height:0;
-    justify-content:flex-end;
-    margin-left:0;
-    text-align:right;
+    max-width:340px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
     overflow:visible;
   }
   .hero-portrait img{
     width:auto;
-    max-width:100%;
     height:auto;
+    max-width:100%;
     max-height:none;
     object-fit:contain;
-    object-position:right bottom;
-    margin-left:auto;
+    object-position:center bottom;
+    margin:0 auto;
+    mask-image:none;
+    -webkit-mask-image:none;
+    clip-path:none;
   }
 }
 @media(max-width:560px){
   .hero-inner{padding:28px 18px 0;gap:14px}
   .hero-copy{padding-bottom:8px!important}
-  .hero-portrait{justify-content:center;text-align:center}
-  .hero-portrait img{
-    width:auto;
-    max-width:100%;
-    height:auto;
-    max-height:none;
-    margin:0 auto;
-  }
 }
 </style>
 </head>
