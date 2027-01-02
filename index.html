@@ -175,62 +175,10 @@ main>.hero{
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">Personal website · Digital creator</div><h1>Hello, I'm<br><span class="gradient">Dil Dhami.</span></h1><p>I’m building practical digital experiences, exploring AI-powered tools, and bringing ideas to life through continuous learning and hands-on work.</p><div class="actions"><a class="btn primary" href="projects.html">Explore my work ↗</a><a class="btn" href="about.html">More about me</a></div></div>
 </section>
 
-<section class="tolet-section" id="to-let" aria-labelledby="tolet-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Property · To-Let</div>
-      <h2 id="tolet-heading">पसल / कोठा भाडामा (To-Let)</h2>
-      <p>दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
-    </div>
-    <div class="tolet-room-grid" id="tolet-rooms" aria-live="polite"></div>
-  </div>
-</section>
+
 </main>
 <footer class="home-footer"><div class="wrap"><span>© 2027 DIL DHAMI. All rights reserved.</span></div></footer>
 <script>
-// Change only the status word for each room: "booked", "coming_soon", or "available".
-const roomStatusConfig = [
-  { room: "Room 1", status: "booked" },
-  { room: "Room 2", status: "booked" },
-  { room: "Room 3", status: "coming_soon" }
-];
-
-const roomStatusLabels = {
-  booked: "Booked / भाडामा छ",
-  coming_soon: "Coming Soon / चाँडै खाली हुँदै",
-  available: "To-Let / खाली छ"
-};
-const roomContactLinks = `
-  <a class="btn primary" href="tel:+9779715090009">Call गर्नुहोस्</a>
-  <a class="btn" href="https://wa.me/9779715090009?text=Namaste%2C%20dildhami.com.np%20ma%20dekhiyeko%20To-Let%20kotha%20bare%20bujhna%20chaheko." target="_blank" rel="noopener noreferrer">WhatsApp मा सम्पर्क</a>
-  <a class="btn" href="mailto:dhamidil007@gmail.com">Email पठाउनुहोस्</a>
-`;
-
-function renderToLetRooms() {
-  const container = document.getElementById("tolet-rooms");
-  if (!container) return;
-
-  container.innerHTML = roomStatusConfig.map(({ room, status }) => {
-    const safeStatus = Object.hasOwn(roomStatusLabels, status) ? status : "booked";
-    const note = safeStatus === "coming_soon"
-      ? "यो कोठा हाल खाली छैन; हालको सहमति टुङ्गिएपछि मात्र उपलब्ध हुनेछ।"
-      : safeStatus === "booked" ? "यो कोठा हाल भाडामा छ।" : "यो कोठा अहिले भाडाका लागि उपलब्ध छ।";
-    const contacts = safeStatus === "booked" ? "" : roomContactLinks;
-    return `
-      <article class="tolet-card" data-status="${safeStatus}">
-        <span class="tolet-status">${roomStatusLabels[safeStatus]}</span>
-        <h3>${room}</h3>
-        <p class="tolet-location">दोधारा चाँदनी–९, कञ्चनपुर (कालिका हाटबजार नजिक)</p>
-        <div class="tolet-detail"><small>उपयुक्त प्रयोजन</small><strong>पसल, सानो अफिस, वा सेवा केन्द्र</strong></div>
-        <div class="tolet-detail"><small>भाडा</small><strong>सम्पर्क गरी बुझ्नुहोस्</strong></div>
-        <div class="tolet-actions" ${safeStatus === "booked" ? "hidden" : ""} aria-label="Contact about ${room}">${contacts}</div>
-        <p class="tolet-note">${note}</p>
-      </article>`;
-  }).join("");
-}
-
-renderToLetRooms();
-
 // Close the mobile navigation after a visitor follows a link.
 document.querySelectorAll(".site-mobile-menu nav a").forEach(link =>
   link.addEventListener("click", () => {
